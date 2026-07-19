@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>랜덤한 숫자 맞추기!</h1>
+  <h2 id="result"></h2>
+  <p id="b">1부터 100까지의 수를 맞춰보세요</p>
+  <p id="trytimes"></p>
+  <p id="a"></p>
+  <input id="userinput" type="text">
+  <button id="answer">제출</button>
+  <style>
+  </style>
+  <script>
+    let answer = Math.trunc(Math.random() *100) + 1
+    let btn = document.querySelector("#answer")
+    let input = document.querySelector("#userinput")
+    let text = document.querySelector("#result")
+    let trytxt = document.querySelector("#trytimes")
+    let b = document.querySelector("#b")
+    let a = document.querySelector("#a")
+    let useranswer = 0
+    let trytimes = 0
+
+    function checktrytime(trytime){
+      if (trytime === 1){
+        return "첫번째 시도만에 성공? 진짜인가요?"
+      } else if(trytime <= 3){
+        return "잘하시는데요?"
+      } else if(trytime <= 5){
+        return "딱 평균이네요"
+      } else {
+        return "좀 더 노력해봐요!"
+      }
+    }
+
+    function checkanswer(useranswer, answer){
+      trytimes++
+    if (useranswer === answer){
+      text.textContent = `${answer}:정답입니다!`
+      a.textContent = checktrytime(trytimes)
+      console.log(checktrytime(trytimes))
+      b.style.display = "none"
+      btn.style.display = "none"
+    } else if (useranswer > answer){
+      text.textContent = `${useranswer} 보다 작습니다`
+      b.style.display = "none"
+    } else {
+      text.textContent = `${useranswer} 보다 큽니다`
+      b.style.display = "none"
+    }
+    }
+
+    btn.addEventListener("click", () => {
+      useranswer = Number(input.value)
+      checkanswer(useranswer, answer)
+      trytxt.textContent = `${trytimes}번째 시도`
+    });
+
+    
+  </script>
+</body>
+</html>
