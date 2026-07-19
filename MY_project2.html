@@ -12,6 +12,7 @@
   <style>
   </style>
   <script>
+    (function(){
     let answer = Math.trunc(Math.random() *100) + 1
     let btn = document.querySelector("#answer")
     let input = document.querySelector("#userinput")
@@ -74,7 +75,7 @@
             input.value = "";
             input.focus();
            }
-    });
+    });})();
 
     
   </script>
